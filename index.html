@@ -39,3 +39,177 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 
 .hero{position:relative;padding:96px 0 88px;display:grid;grid-template-columns:1.35fr .65fr;column-gap:64px;align-items:center;isolation:isolate}
 .aurora{position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none;width:420px;height:420px;animation:float 12s ease-in-out infinite alternate}
 .a1{background:var(--glow);top:0;right:-80px}.a2{background:rgba(84,105,212,.14);bottom:-60px;left:-160px;animation-delay:-6s}
+@keyframes float{to{transform:translate(-40px,40px) scale(1.15)}}
+.hero-top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.kicker,.section-no{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.24em;color:var(--gold)}
+.avail{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:6px 16px;background:var(--card)}
+.avail i{width:8px;height:8px;border-radius:50%;background:#4cc38a;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.55)}100%{box-shadow:0 0 0 10px rgba(76,195,138,0)}}
+.hero h1{grid-column:1/-1;font:400 clamp(46px,8.4vw,108px)/1.04 var(--serif);letter-spacing:-.03em}
+.line{display:block;overflow:hidden;padding-bottom:.08em}.line>span{display:block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.line:nth-child(2)>span{animation-delay:.15s}
+@keyframes rise{from{transform:translateY(110%)}}
+.shine{font-style:italic;background:linear-gradient(100deg,var(--gold) 20%,var(--gold2) 40%,var(--gold) 60%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% center}}
+.hero-bottom{display:contents}
+.hero-bottom>div{margin-top:36px;animation:fade .9s .35s both}
+.intro{font-size:17px;color:var(--muted);max-width:600px}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;transition:transform .25s,border-color .25s,box-shadow .25s}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35),transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover{transform:translateY(-3px);border-color:var(--gold)}.btn:hover:after{transform:translateX(120%)}
+.btn.primary{background:linear-gradient(120deg,#d8b873,#f1dca8);border-color:transparent;color:#17130a;box-shadow:0 12px 30px var(--glow)}
+.hero-note{margin-top:36px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow);animation:fade .9s .5s both}
+.hero-note span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero-note strong{font:400 23px/1.45 var(--serif);margin:14px 0 22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--bg2)}
+.stat{text-align:center;padding:30px 10px;border-left:1px solid var(--line)}.stat:first-child{border:0}
+.stat b{display:block;font:400 42px/1.2 var(--serif);color:var(--gold)}
+.stat small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.marquee{overflow:hidden;white-space:nowrap;padding:18px 0;border-bottom:1px solid var(--line);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:inline-block;animation:move 34s linear infinite;font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--muted)}
+.marquee-track span{padding-right:1em}@keyframes move{to{transform:translateX(-50%)}}
+.fact small{display:block;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.fact b{display:block;font-size:14px;margin-top:6px}
+
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;transition:opacity .8s,transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--x,50%) var(--y,50%),var(--glow),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover:before{opacity:1}.card:hover{border-color:color-mix(in srgb,var(--gold) 55%,transparent);box-shadow:var(--shadow)}
+.skill{padding:26px}
+.tag,.project-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.skill h3{font:500 22px var(--serif);margin:14px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:11.5px;font-weight:600;line-height:1.5;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 11px}
+
+.job{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:36px}
+.job-date{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold)}
+.job h3{font:500 27px/1.35 var(--serif)}.job h3 span{color:var(--gold)}
+.job p,.job ul{font-size:14px;color:var(--muted)}.job p{margin-top:8px}.job ul{margin:14px 0 0 18px}.job li{padding:4px 0}
+.job li::marker,.project li::marker{color:var(--gold)}
+
+.project-stack{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.project{display:flex;flex-direction:column;overflow:hidden}
+.project:first-child{grid-column:1/-1;display:grid;grid-template-columns:.9fr 1.1fr}
+.visual{position:relative;min-height:230px;overflow:hidden;display:grid;place-items:center;padding:24px;color:#f6f0e2;
+background:radial-gradient(circle at 80% 10%,rgba(216,184,115,.28),transparent 55%),linear-gradient(145deg,var(--c1,#1d2746),#0b0f1c)}
+.project:nth-child(2){--c1:#3d2b25}.project:nth-child(3){--c1:#15352f}.project:nth-child(4){--c1:#35254a}.project:nth-child(5){--c1:#1c3045}
+.visual:before,.visual:after{content:"";position:absolute;border:1px solid rgba(216,184,115,.28);border-radius:50%;width:240px;height:240px;animation:spin 26s linear infinite}
+.visual:after{width:330px;height:130px;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.visual-code{position:relative;z-index:1;text-align:center;font:400 clamp(34px,4vw,50px)/1 var(--serif);transition:transform .5s}
+.visual-code span{color:var(--gold)!important}
+.visual-code small{display:block;margin-top:16px;font:700 10px var(--sans);letter-spacing:.24em;opacity:.8}
+.project:hover .visual-code{transform:scale(1.07)}
+.project-content{flex:1;display:flex;flex-direction:column;padding:32px;min-width:0}
+.project h3{font:500 clamp(23px,2.4vw,29px)/1.25 var(--serif);margin:12px 0}
+.project-desc{font-size:14px;color:var(--muted)}
+.project ul{margin:16px 0 22px 17px;font-size:13px;color:var(--muted)}.project li{padding:3px 0}
+.tech{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.project-links{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}
+.project-link{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--gold);transition:letter-spacing .3s}.project-link:hover{letter-spacing:.16em}
+
+.edu-card{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:36px}
+.edu-card h3{font:500 25px/1.35 var(--serif)}.edu-card p{font-size:14px;color:var(--muted);margin-top:6px}
+.edu-meta{text-align:right;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--gold);line-height:2;flex-shrink:0}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cert{padding:28px;display:flex;flex-direction:column;gap:8px}.cert b{font:500 19px/1.4 var(--serif)}.cert span{font-size:12px;color:var(--muted)}
+.contact{text-align:center;padding:120px 0 104px}
+.contact h2{font-size:clamp(46px,7.5vw,92px);margin-top:18px}.contact h2 em{color:var(--gold)}
+.contact>p{color:var(--muted);max-width:540px;margin:22px auto 0}.contact .hero-cta{justify-content:center}
+.contact-detail{font-size:13px}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--muted)}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);opacity:0;visibility:hidden;transition:.3s;z-index:90}
+.top.show{opacity:1;visibility:visible}
+.js .reveal{opacity:0;transform:translateY(34px)}.js .reveal.show{opacity:1;transform:none}
+.reveal:not(.card){transition:opacity .8s,transform .8s}
+.js .card.reveal.show:hover{transform:translateY(-6px)}
+@media(max-width:960px){
+.hero{grid-template-columns:1fr}.hero-note{margin-top:40px}
+.about-grid{grid-template-columns:1fr;gap:40px}.skills{grid-template-columns:1fr 1fr}
+.project-stack,.project:first-child{grid-template-columns:1fr}}
+@media(max-width:800px){
+.navlinks{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:16px;padding:22px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.navlinks.open{display:flex}.navlinks a{align-self:flex-start}.menu{display:block}}
+@media(max-width:640px){
+.wrap{width:calc(100% - 32px)}.logo{font-size:14px}.hero{padding:52px 0 60px}.section{padding:70px 0}
+.section-head{display:block}.section-sub{margin-top:12px}
+.skills,.certs{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
+.job{grid-template-columns:1fr;gap:12px;padding:24px}.project-content{padding:24px}
+.edu-card{flex-direction:column;align-items:flex-start;padding:26px}.edu-meta{text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header><div class="wrap nav">
+<a class="logo" href="#home">SN<b>®</b> / SRI NIKETAN</a>
+<nav class="navlinks" id="navlinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<div class="nav-actions"><button class="pill" id="theme" type="button">◐ Theme</button><button class="pill menu" id="menu" type="button" aria-expanded="false">Menu</button></div>
+</div></header>
+<main>
+<section class="hero wrap" id="home"><div class="aurora a1"></div><div class="aurora a2"></div>
+<div class="hero-top"><p class="kicker">Portfolio / 2026 — Full Stack Developer</p><span class="avail"><i></i> Open to opportunities</span></div>
+<h1><span class="line"><span>Building the web</span></span><span class="line"><span><em class="shine">from idea</em> to impact.</span></span></h1>
+<div class="hero-bottom"><div><p class="intro">I’m Sri Niketan U K, a Computer Science Engineering graduate interested in building thoughtful digital products — from polished frontend experiences to dependable backend systems.</p>
+<div class="hero-cta"><a class="btn primary" href="mailto:sriniketanuk@gmail.com">Start a conversation ↗</a><a class="btn" href="#projects">Explore my work ↓</a><a class="btn" href="https://github.com/sriniketan1705" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+<aside class="hero-note"><span>Currently focused on</span><strong>MERN Stack · Full Stack Development · AI integrations</strong><span>Based in Tamil Nadu, India</span></aside></div>
+</section>
+<div class="stats"><div class="stat"><b data-count="5">5</b><small>Projects</small></div><div class="stat"><b data-count="1">1</b><small>Internship</small></div><div class="stat"><b data-count="2">2</b><small>Certifications</small></div><div class="stat"><b data-count="8.25">8.25</b><small>CGPA</small></div></div>
+<div class="marquee"><div class="marquee-track"><span>REACT.JS ✳ NODE.JS ✳ EXPRESS ✳ MONGODB ✳ TYPESCRIPT ✳ REST APIS ✳ AI INTEGRATION ✳ </span><span>REACT.JS ✳ NODE.JS ✳ EXPRESS ✳ MONGODB ✳ TYPESCRIPT ✳ REST APIS ✳ AI INTEGRATION ✳ </span></div></div>
+<section class="section" id="about"><div class="wrap"><div class="section-head"><div><p class="section-no">01 / THE PERSON</p><h2>A little about me.</h2></div><p class="section-sub">Curious by nature. Practical by approach. Always learning by building.</p></div>
+<div class="about-grid"><p class="about-copy reveal">I’m a <strong>Computer Science Engineering graduate</strong> with hands-on experience from a Full Stack Developer internship and practical work building web applications. I enjoy connecting the pieces — designing interfaces, writing APIs, working with databases, integrating services, and fixing the details that make software reliable. I care about building things that are clear, useful, and easy to work with.</p>
+<div class="facts reveal"><div class="fact"><small>Degree</small><b>B.E. Computer Science</b></div><div class="fact"><small>CGPA</small><b>8.25 / 10</b></div><div class="fact"><small>Primary stack</small><b>MERN</b></div><div class="fact"><small>Languages</small><b>English · Tamil</b></div><div class="fact"><small>Location</small><b>Tamil Nadu, India</b></div><div class="fact"><small>Preferred roles</small><b>Full Stack / React</b></div></div></div></div></section>
+<section class="section" id="skills"><div class="wrap"><div class="section-head"><div><p class="section-no">02 / WHAT I WORK WITH</p><h2>My toolkit.</h2></div><p class="section-sub">Technologies I have worked with through projects, practice, and internship experience.</p></div>
+<div class="skills">
+<article class="skill card reveal"><span class="tag">01 / Interface</span><h3>Frontend</h3><p class="chips"><span>React.js</span><span>Redux</span><span>Next.js</span><span>JavaScript</span><span>TypeScript</span><span>HTML5</span><span>CSS3</span><span>Responsive Design</span></p></article>
+<article class="skill card reveal"><span class="tag">02 / Application</span><h3>Backend</h3><p class="chips"><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>JWT Authentication</span><span>API Integration</span><span>Error Handling</span></p></article>
+<article class="skill card reveal"><span class="tag">03 / Storage</span><h3>Databases</h3><p class="chips"><span>MongoDB</span><span>MySQL</span><span>SQL Queries</span><span>Joins</span><span>CRUD Operations</span><span>Schema Design</span></p></article>
+<article class="skill card reveal"><span class="tag">04 / Intelligence</span><h3>AI & APIs</h3><p class="chips"><span>Gemini API</span><span>Claude API</span><span>LLM Integration</span><span>OCR</span><span>Third-Party APIs</span></p></article>
+<article class="skill card reveal"><span class="tag">05 / Languages</span><h3>Programming</h3><p class="chips"><span>JavaScript</span><span>TypeScript</span><span>Java</span><span>Python</span><span>SQL</span></p></article>
+<article class="skill card reveal"><span class="tag">06 / Workflow</span><h3>Tools</h3><p class="chips"><span>Git</span><span>GitHub</span><span>VS Code</span><span>JIRA</span><span>Cursor</span><span>GitHub Copilot</span></p></article>
+<article class="skill card reveal"><span class="tag">07 / Delivery</span><h3>Deployment</h3><p class="chips"><span>Vercel</span><span>Render</span><span>Application Deployment</span><span>Cloud Deployment</span></p></article>
+<article class="skill card reveal"><span class="tag">08 / Practice</span><h3>Engineering</h3><p class="chips"><span>OOP</span><span>SDLC</span><span>Debugging</span><span>Testing</span><span>Problem Solving</span><span>Team Collaboration</span></p></article>
+</div></div></section>
+<section class="section" id="experience"><div class="wrap"><div class="section-head"><div><p class="section-no">03 / EXPERIENCE</p><h2>Where I’ve contributed.</h2></div></div>
+<div class="timeline"><article class="job card reveal"><div class="job-date">JULY 2025<br>INTERNSHIP</div><div><h3>Full Stack Developer Intern <span>· Scion R&amp;D</span></h3><p>Worked across frontend and backend application features as part of the development lifecycle.</p><ul><li>Developed full-stack features using React, Node.js, JavaScript, and MongoDB, including UI components, REST endpoints, and database operations.</li><li>Integrated third-party APIs and handled request/response flows and error cases.</li><li>Debugged, tested, and optimized application functionality for stability and responsiveness.</li><li>Used Git and GitHub while contributing to development, testing, and documentation.</li></ul></div></article></div></div></section>
+<section class="section" id="projects"><div class="wrap"><div class="section-head"><div><p class="section-no">04 / SELECTED WORK</p><h2>Things I’ve built.</h2></div><p class="section-sub">Full-stack applications, AI-powered workflows, machine learning, and frontend design.</p></div>
+<p class="projects-intro">A selection of practical builds — each focused on solving a real workflow or exploring a different area of software development.</p>
+<div class="project-stack">
+<article class="project card reveal"><div class="visual"><div class="visual-code">DOC<span style="color:var(--lime)">/</span>AI<small>DOCUMENT INTELLIGENCE</small></div></div><div class="project-content"><span class="project-label">01 — AI / FULL STACK</span><h3>Intelligent Document Processing Platform</h3><p class="project-desc">A document workflow platform that accepts PDF, image, and text files, extracts content, and uses AI to make information easier to review and organize.</p><ul><li>Built file upload and OCR-based text extraction for PDF, image, and text files.</li><li>Integrated Gemini and Claude APIs for summarization, classification, key-point identification, and entity extraction.</li><li>Implemented background processing, status tracking, dashboard analytics, and document search, filtering, sorting, and pagination.</li><li>Added JWT authentication, document management, tagging, notes, and REST APIs.</li></ul><div class="tech chips"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>TypeScript</span><span>MongoDB</span><span>OCR</span><span>AI APIs</span><span>REST APIs</span></div><div class="project-links"><a class="project-link" href="https://github.com/sriniketan1705?tab=repositories" target="_blank" rel="noopener">VIEW GITHUB ↗</a></div></div></article>
+<article class="project card reveal"><div class="visual"><div class="visual-code">STOCK<span style="color:#171a24">+</span><small>INVENTORY / OPERATIONS</small></div></div><div class="project-content"><span class="project-label">02 — BUSINESS APP / MERN</span><h3>AI-Powered Inventory &amp; Order Management</h3><p class="project-desc">An inventory and order management application that brings product, stock, supplier, customer, and sales information into one workflow.</p><ul><li>Developed product and inventory workflows to manage products, stock levels, suppliers, customers, and sales operations.</li><li>Implemented purchase orders, customer management, and order processing with stock updates.</li><li>Designed AI-assisted insights to review inventory data and highlight stock trends for business decisions.</li><li>Built responsive management views for inventory and order workflows.</li></ul><div class="tech chips"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>AI APIs</span><span>REST APIs</span></div><div class="project-links"><a class="project-link" href="https://velozity-inventory-management-lovat.vercel.app" target="_blank" rel="noopener">LIVE WEBSITE ↗</a><a class="project-link" href="https://github.com/sriniketan1705?tab=repositories" target="_blank" rel="noopener">GITHUB ↗</a></div></div></article>
+<article class="project card reveal"><div class="visual"><div class="visual-code">NET<span style="color:var(--orange)">/</span>GUARD<small>NETWORK SECURITY / ML</small></div></div><div class="project-content"><span class="project-label">03 — MACHINE LEARNING / SECURITY</span><h3>AI-Based Network Intrusion Detection</h3><p class="project-desc">A machine-learning project that classifies network traffic as normal or potentially malicious using the NSL-KDD dataset.</p><ul><li>Trained a Random Forest model to classify network traffic as normal or attack.</li><li>Prepared the dataset through data cleaning and label encoding, then evaluated the model using Pandas and Scikit-learn.</li><li>Built a Flask application with login, CSV-based prediction, confidence scoring, and a results dashboard.</li></ul><div class="tech chips"><span>Python</span><span>Flask</span><span>Scikit-learn</span><span>Pandas</span><span>NSL-KDD Dataset</span></div><div class="project-links"><a class="project-link" href="https://github.com/sriniketan1705?tab=repositories" target="_blank" rel="noopener">VIEW GITHUB ↗</a></div></div></article>
+<article class="project card reveal"><div class="visual"><div class="visual-code">LUMEN<span style="color:var(--orange)">.</span><small>CREATIVE FRONTEND / UI UX</small></div></div><div class="project-content"><span class="project-label">04 — FRONTEND / DESIGN</span><h3>Lumen Studio</h3><p class="project-desc">A creative web project exploring modern visual aesthetics, clean layouts, and a smooth browsing experience across screen sizes.</p><ul><li>Developed a responsive interface with attention to layout, typography, visual hierarchy, and consistency.</li><li>Applied frontend development and UI/UX concepts to create a clear and engaging user experience.</li><li>Built the project using standard browser technologies in a focused frontend implementation.</li></ul><div class="tech chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive Web Design</span><span>UI/UX</span><span>Git</span><span>GitHub</span></div><div class="project-links"><a class="project-link" href="https://github.com/sriniketan1705?tab=repositories" target="_blank" rel="noopener">VIEW GITHUB ↗</a></div></div></article>
+<article class="project card reveal"><div class="visual"><div class="visual-code">BUG<span style="color:var(--lime)">/</span>FLOW<small>FEEDBACK &amp; ISSUE TRACKING</small></div></div><div class="project-content"><span class="project-label">05 — FULL STACK / AI INTEGRATION</span><h3>AI-Powered Website Feedback &amp; Bug Reporting Platform</h3><p class="project-desc">A full-stack feedback and bug reporting platform that manages the complete feedback lifecycle — from user submission to issue resolution.</p><ul><li>Built an embeddable JavaScript widget to collect user feedback, capture screenshots, and track webpage details.</li><li>Developed issue tracking, status updates, team assignments, and feature voting using RESTful APIs and MongoDB.</li><li>Managed application state using React.js and Redux.</li><li>Integrated Socket.IO for real-time notifications and updates.</li><li>Integrated Generative AI APIs to classify bug reports, summarize feedback, and detect duplicate issues.</li><li>Implemented secure authentication, responsive dashboards, and deployed the application on Vercel.</li></ul><div class="tech chips"><span>React.js</span><span>Redux</span><span>Node.js</span><span>Express.js</span><span>JavaScript</span><span>MongoDB</span><span>Generative AI APIs</span><span>REST APIs</span><span>Socket.IO</span></div><div class="project-links"><a class="project-link" href="https://github.com/sriniketan1705/feedback-bug-platform" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a></div></div></article>
+</div></div></section>
+<section class="section" id="education"><div class="wrap"><div class="section-head"><div><p class="section-no">05 / EDUCATION</p><h2>The foundation.</h2></div></div><article class="edu-card card reveal"><div><h3>Anjalai Ammal Mahalingam Engineering College</h3><p>Bachelor of Engineering · Computer Science Engineering</p></div><div class="edu-meta">NOV 2022 — MAY 2026<br>CGPA 8.25 / 10</div></article></div></section>
+<section class="section" id="certifications"><div class="wrap"><div class="section-head"><div><p class="section-no">06 / CERTIFICATIONS</p><h2>Learning milestones.</h2></div></div><div class="certs"><div class="cert card reveal"><b>Java Software Developer Certificate</b><span>Infosys Foundation &amp; ICT Academy · 2025</span></div><div class="cert card reveal"><b>Full Stack Development Internship Certificate</b><span>Scion Research and Development · 2025</span></div></div></div></section>
+<section class="contact wrap" id="contact"><p class="kicker">07 / GET IN TOUCH</p><h2>Have something<br>good in <em>mind?</em></h2><p>I’m open to entry-level Full Stack, MERN Stack, and React Developer opportunities. Let’s connect.</p><div class="hero-cta"><a class="btn primary" href="mailto:sriniketanuk@gmail.com">EMAIL ME ↗</a><a class="btn" href="https://github.com/sriniketan1705" target="_blank" rel="noopener">GITHUB ↗</a></div><p class="contact-detail">+91 6383624361 &nbsp;·&nbsp; sriniketanuk@gmail.com &nbsp;·&nbsp; Tamil Nadu, India</p></section>
+</main>
+<footer><div class="wrap footer-inner"><span>© 2026 SRI NIKETAN U K</span><span>BUILT WITH HTML · CSS · JAVASCRIPT</span></div></footer>
+<button class="top" id="top" type="button" aria-label="Back to top">↑</button>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function onScroll(){const m=root.scrollHeight-innerHeight;$("#progress").style.width=(m>0?scrollY/m*100:0)+"%";$("#top").classList.toggle("show",scrollY>700)}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+$("#top").onclick=()=>scrollTo({top:0,behavior:still?"auto":"smooth"});
+$("#theme").onclick=()=>{const light=root.dataset.theme!=="light";light?root.dataset.theme="light":delete root.dataset.theme;try{localStorage.setItem("niketan-theme",light?"light":"dark")}catch(e){}};
+const menu=$("#menu"),nav=$("#navlinks");
+menu.onclick=()=>menu.setAttribute("aria-expanded",nav.classList.toggle("open"));
+$$(".navlinks a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}));
+const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{e.target.style.transitionDelay=i*90+"ms";e.target.classList.add("show");setTimeout(()=>e.target.style.transitionDelay="",900+i*90);io.unobserve(e.target)}),{threshold:.08});
+$$(".reveal").forEach(el=>io.observe(el));
+const count=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;count.unobserve(e.target);if(still)return;
+const el=e.target,end=+el.dataset.count,d=el.dataset.count.includes(".")?2:0;let t0;
+requestAnimationFrame(function step(t){t0??=t;const p=Math.min((t-t0)/1400,1);el.textContent=(end*(1-(1-p)**3)).toFixed(d);if(p<1)requestAnimationFrame(step)})}),{threshold:.6});
+$$("[data-count]").forEach(el=>count.observe(el));
+$$(".card").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")}));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$(".navlinks a").forEach(a=>a.classList.toggle("active",a.hash==="#"+e.target.id))}),{rootMargin:"-35% 0px -55% 0px"});
+$$("main section[id]").forEach(s=>spy.observe(s));
+</script>
+</body></html>
