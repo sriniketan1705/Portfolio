@@ -1,0 +1,115 @@
+
+/* Experience section — scoped to avoid conflicts with the main portfolio */
+#experience .experience-layout {
+  display: grid !important;
+  grid-template-columns: 170px minmax(0, 1fr) !important;
+  gap: 32px !important;
+  margin-bottom: 24px !important;
+  align-items: stretch !important;
+}
+#experience .experience-layout aside {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  position: relative !important;
+  padding: 28px 0 0 22px !important;
+  border-left: 1px solid #3b3154 !important;
+  color: #f5f3ff !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+#experience .experience-layout aside i {
+  position: absolute !important;
+  top: 31px !important;
+  left: -5px !important;
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 50% !important;
+  background: #a78bfa !important;
+  box-shadow: 0 0 14px #a78bfa !important;
+}
+#experience .experience-layout aside small {
+  display: block !important;
+  color: #a78bfa !important;
+  font-size: 10px !important;
+  letter-spacing: 1.5px !important;
+  line-height: 1.5 !important;
+}
+#experience .profile-card {
+  display: block !important;
+  min-width: 0 !important;
+  padding: 30px 32px !important;
+  border: 1px solid #332b46 !important;
+  border-radius: 22px !important;
+  background: linear-gradient(135deg, #191624, #12111a) !important;
+  color: #f5f3ff !important;
+  transition: border-color .25s ease, transform .25s ease !important;
+}
+#experience .profile-card:hover {
+  border-color: #a78bfa !important;
+  transform: translateY(-4px) !important;
+}
+#experience .profile-card h3 {
+  margin: 0 0 10px !important;
+  color: #f5f3ff !important;
+  font-size: clamp(21px, 3vw, 26px) !important;
+  line-height: 1.3 !important;
+}
+#experience .profile-card h4 {
+  margin: 0 0 20px !important;
+  color: #a78bfa !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+}
+#experience .profile-card p {
+  margin: 0 0 16px !important;
+  color: #aaa8b8 !important;
+  line-height: 1.7 !important;
+}
+#experience .work-item {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  padding: 10px 0 !important;
+  border-bottom: 1px solid #292637 !important;
+  color: #dedbe8 !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+}
+#experience .work-item span {
+  flex: 0 0 auto !important;
+  color: #a78bfa !important;
+}
+#experience .profile-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 24px !important;
+}
+#experience .profile-tags span {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 7px 12px !important;
+  border: 1px solid #a78bfa30 !important;
+  border-radius: 20px !important;
+  background: #8b5cf619 !important;
+  color: #c4b5fd !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+@media (max-width: 768px) {
+  #experience .experience-layout {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  #experience .experience-layout aside {
+    padding: 10px 0 0 22px !important;
+  }
+  #experience .experience-layout aside i {
+    top: 14px !important;
+  }
+  #experience .profile-card {
+    padding: 22px !important;
+  }
+}
